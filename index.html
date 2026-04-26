@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(135deg, #ffe6f0, #ffd6e0);
+  overflow-x: hidden;
+}
+
+/* Glow heading */
+h1 {
+  margin-top: 30px;
+  color: #ff1a75;
+  text-shadow: 0 0 10px #ff66a3, 0 0 20px #ff3385;
+}
+
+/* Sections */
+#game, #surprise {
+  display: none;
+}
+
+/* Moving heart */
+#heart {
+  font-size: 50px;
+  position: absolute;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Sparkle effect */
+.sparkle {
+  position: absolute;
+  color: white;
+  animation: sparkle 1s linear forwards;
+}
+
+@keyframes sparkle {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2); }
+}
+
+/* Images glow */
+img {
+  width: 150px;
+  margin: 10px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px pink, 0 0 20px hotpink;
+  transition: transform 0.3s;
+}
+img:hover {
+  transform: scale(1.1);
+}
+
+/* Message */
+#message {
+  width: 80%;
+  margin: auto;
+  font-size: 18px;
+  margin-top: 20px;
+  white-space: pre-line;
+}
+
+/* Button */
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d88;
+  color: white;
+  cursor: pointer;
+}
+
+/* Falling roses */
+.rose {
+  position: fixed;
+  top: -50px;
+  font-size: 25px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Click to Start ❤️</h1>
+<button onclick="startGame()">Start</button>
+
+<div id="game">
+  <h2>Catch the Heart 💖 (Catch 7 times)</h2>
+  <div id="heart" onclick="catchHeart()">💖</div>
+  <p id="count">0 / 7</p>
+</div>
+
+<div id="surprise">
+  <h1>🎉 Happy Birthday ❤️</h1>
+
+  <div id="message"></div>
+
+  <div>
+    <img src="photo1.jpeg">
+    <img src="photo2.jpeg">
+    <img src="photo3.jpeg">
+    <img src="photo4.jpeg">
+    <img src="photo5.jpeg">
+    <img src="photo6.jpeg">
+  </div>
+
+  <h2>🌹 For You 🌹</h2>
+</div>
+
+<script>
+let count = 0;
+
+function startGame(){
+  document.getElementById("game").style.display = "block";
+  moveHeart();
+}
+
+function moveHeart(){
+  let heart = document.getElementById("heart");
+  let x = Math.random() * (window.innerWidth - 50);
+  let y = Math.random() * (window.innerHeight - 150);
+
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+}
+
+function catchHeart(){
+  count++;
+  document.getElementById("count").innerText = count + " / 7";
+
+  createSparkle();
+  moveHeart();
+
+  if(count >= 7){
+    document.getElementById("game").style.display = "none";
+    document.getElementById("surprise").style.display = "block";
+    typeMessage();
+    startRoses();
+  }
+}
+
+/* Sparkle effect */
+function createSparkle(){
+  let sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+  sparkle.innerHTML = "✨";
+
+  sparkle.style.left = Math.random()*window.innerWidth + "px";
+  sparkle.style.top = Math.random()*window.innerHeight + "px";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 1000);
+}
+
+/* Typing message */
+let text = `Happy birthday naina aka vaishnavi singh, happy 26th birthday to you. 
+i am not good with words nor i am an emotional person. 
+I am very grateful to god for bringing you in my life, i will not lie to you, 
+i would have been funny and happy without you, but something changed since you come in my life 
+from the 18th of november when we had walked, i was so happy just from simply walking side by side with you, 
+the 23rd december where we had our first kiss, then come 31st dec when we had our very first fight (gaand phat gayi thi) 
+and many more such cases. 
+I just didn't knew that i would have make this much memories within this short span of time. 
+I want to keep making these small and big memories for me. 
+and also dont forget "me time is us time" ❤️`;
+
+let i = 0;
+
+function typeMessage(){
+  let msg = document.getElementById("message");
+
+  if(i < text.length){
+    msg.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeMessage, 25);
+  }
+}
+
+/* Falling roses */
+function startRoses(){
+  setInterval(() => {
+    let rose = document.createElement("div");
+    rose.className = "rose";
+    rose.innerHTML = "🌹";
+
+    rose.style.left = Math.random()*window.innerWidth + "px";
+    rose.style.animationDuration = (3 + Math.random()*3) + "s";
+
+    document.body.appendChild(rose);
+
+    setTimeout(() => rose.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
